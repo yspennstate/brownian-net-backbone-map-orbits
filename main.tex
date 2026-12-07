@@ -1,0 +1,269 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\Nb}{\bar{\mathcal{N}}}
+
+\title[Orbits of the backbone map]{Orbits of the backbone map of the Brownian net}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Schertzer, Sun and Swart defined a map $\varphi$ on the special points of the stationary backbone of the Brownian net, sending a separation point to the first reunion of its two extremal outgoing backbone paths, and a meeting point, in reversed time, to the first meeting of its two extremal incoming paths. They conjectured that every forward orbit of $\varphi$ ends in a two-cycle and that there is no infinite chain of distinct preimages. We prove both. The first follows from nesting of the regions enclosed by consecutive edges and the exact intensity of finite lifetimes. For the second we show that the vertices $z$ with $\varphi^2(z)\ne z$ and $\varphi^3(z)\ne\varphi(z)$ have intensity at most $Ch^{-3/4}$ at lifetime $h\le1$, so they form a locally finite set.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The Brownian net $\N$ of Sun and Swart~\cite{SS08} is a random compact set of paths in the plane, the scaling limit of branching--coalescing random walks. Its \emph{backbone} $\Nb$ is the set of paths of $\N$ that are defined for all times; it is a stationary object, and its law is invariant under the rotation $(x,t)\mapsto(-x,-t)$~\cite[Proposition~1.15(ii)]{SS08}. Two backbone paths can separate at a point and meet again later. Following Schertzer, Sun and Swart~\cite[Section~8.2]{SSS17}, consider the map $\varphi$ that sends a separation point $z$ of the backbone to the first point $w$ after $z$ at which its two extremal outgoing backbone paths reunite, and sends such a reunion point, in reversed time, to the first point before it at which its two extremal incoming backbone paths meet. When no reunion exists the image is one of two ideal vertices at $\pm\infty$. A pair $z,w$ with $\varphi(z)=w$ and $\varphi(w)=z$ encloses what Schertzer, Sun and Swart call a bubble.
+
+\begin{theorem}\label{thm:main}
+Almost surely the following hold for the stationary backbone of the standard Brownian net.
+\begin{itemize}
+\item[(a)] Every forward orbit $z,\varphi(z),\varphi^2(z),\dots$ is eventually periodic with period two.
+\item[(b)] There is no infinite sequence of distinct vertices $z_0,z_1,z_2,\dots$ with $\varphi(z_i)=z_{i-1}$ for all $i\ge1$.
+\end{itemize}
+\end{theorem}
+
+These are the two assertions of~\cite[Conjecture~8.1]{SSS17} (the bubble hypothesis). The special points of the net were classified by Schertzer, Sun and Swart~\cite{SSS09}, who also computed the density of relevant separation points that we use in Lemma~\ref{lem:intensity}. Kou~\cite[Theorem~1]{Kou} bounds by $1/2$ the Hausdorff dimension of the times at which the point set process of the net started from a full line accumulates; since every backbone slice is contained in such a process, this restricts the times at which an inverse chain could accumulate, but it does not exclude such a chain. Our argument excludes it by a second application of the map. Part (a) comes from a monotonicity: the closed region $D(z)$ between the two paths that define $\varphi(z)$ is contained in $D(\varphi(z))$ (Lemma~\ref{lem:nest}), so the regions along a forward orbit grow, while the expected number of regions of span at least $h$ that cover a fixed point is finite (Section~\ref{sec:forward}). For part (b) the regions along an inverse chain shrink, and finiteness of the intensity is no longer available: the intensity of finite lifetimes behaves like $h^{-3/2}$ near zero. We show that a vertex of an inverse chain must, after its first three steps, fail to return twice in a row, and that such double failures are rare enough: their intensity at lifetime $h$ is at most $Ch^{-3/4}$, which is integrable at zero (Theorem~\ref{thm:double}).
+
+The proof of Theorem~\ref{thm:double} combines three ingredients. The first is a sufficient condition for $\varphi^2(w)=w$, stated pathwise across a deterministic time slice $s$ before a split (Proposition~\ref{prop:criterion}). The second is that given the backbone positions at time $s$, the backbone before $s$ and after $s$ are independent (Lemma~\ref{lem:slice}); this lets us estimate the condition on the past separately from the condition on the future. The third is an exact description, in the limit of thin time strips, of the excursion of a pair of extremal paths and of the free motion of the neighbouring paths up to their first contact with it (Lemma~\ref{lem:marked}). The combination gives a bound on the double failures by four error terms of orders $h$, $h$, $h$ and $h^{3/4}$ relative to the full intensity $D(h)$.
+
+\section{The backbone, the map and the facts used}\label{sec:setting}
+
+We use the standard Brownian net with left and right speeds $\mp1$~\cite{SS08}: its left-most paths form a left Brownian web $\mathcal W^l$ of drift $-1$, its right-most paths a right Brownian web $\mathcal W^r$ of drift $+1$, and a pair of a left and a right path solves the left--right stochastic differential equation of~\cite[Section~2.1]{SS08}: the two paths move as independent Brownian motions with drifts $-1$ and $+1$ while apart, a right path may cross a left path only from left to right, and when they are together their difference is a sticky reflected motion. Two paths of the same kind coalesce when they meet. Any finite family of left and right paths has a law determined by these rules, and the law of a subfamily does not depend on the other members (consistency).
+
+The backbone $\Nb$ is the set of paths of $\N$ started at time $-\infty$. We use: a continuous function whose graph lies in the graph of $\Nb$ and which starts at time $-\infty$ is a backbone path~\cite[Proposition~1.13]{SS08}; at a deterministic time $s$, every net path started at time $s$ from a backbone position continues as a backbone path~\cite[Lemma~8.3 and the proof of Lemma~9.2]{SS08}; at a point of type $(p,pp)_s$ any incoming net path may be continued by any outgoing net path~\cite[Theorem~1.12(d)]{SSS09}; the law of $\Nb$ is invariant under $(x,t)\mapsto(-x,-t)$~\cite[Proposition~1.15(ii)]{SS08}, and following forward backbone paths backwards in time as in~\cite[Section~8.2]{SSS17}, every statement proved for forward splits holds for meeting points; the positions of $\Nb$ at a fixed time form a Poisson point process of intensity $2$~\cite[Proposition~1.15(i)]{SS08}; and from each backbone point the left-most and right-most net paths bound every net path from that point~\cite[Proposition~1.8]{SS08}.
+
+\begin{definition}
+A point $z=(x,s)$ is a \emph{forward split} of the backbone if two backbone paths pass through $z$, agree up to time $s$ and differ at every time in $(s,s+\varepsilon)$ for some $\varepsilon>0$. Forward splits are exactly the points of type $(p,pp)_s$ on the backbone, the set $S$ of~\cite[Section~8.2]{SSS17}: a separation point of two net paths has type $(p,pp)_s$~\cite[Lemma~3.12]{SSS09}, and conversely at such a point~\cite[Proposition~2.6]{SSS09} gives an incoming left path and an incoming right path separating there, onto which a backbone path entering the point can hop~\cite[Proposition~1.4]{SS08}. If $l\in\mathcal W^l$ and $r\in\mathcal W^r$ enter $z$ and separate there, then $l<r$ just after time $s$, since a right path crosses a left path only from left to right~\cite[Section~2.1]{SS08}; the proof of~\cite[Proposition~2.6]{SSS09}, (iii)$\Rightarrow$(v), shows that $l$ and $r$ continue as the left outgoing path of $\mathcal W^l$ and the right outgoing path of $\mathcal W^r$ at $z$, and by~\cite[Theorems~1.11(c) and~1.12(b)]{SSS09} and~\cite[Proposition~1.8]{SS08} these coincide on $[s,\infty)$ with the extremal paths $l_z$ and $r_z$ below. Its outgoing extremal paths are the left-most and right-most net paths $l_z\le r_z$ from $z$; by~\cite[Theorem~1.12(d)]{SSS09} a backbone path into $z$ followed by $l_z$ or $r_z$ is a net path from $-\infty$, so $l_z$ and $r_z$ are backbone paths, and every backbone path through $z$ lies between them after time $s$. The \emph{lifetime} of $z$ is $H(z)=\inf\{t>s:\ l_z(t)=r_z(t)\}\in(0,\infty]$, and when $H(z)<\infty$ we put $\varphi(z)=(l_z(s+H(z)),s+H(z))$, the first reunion. A \emph{meeting point} and its image are defined in the same way in reversed time. When $H(z)=\infty$, $\varphi(z)$ is the ideal vertex at $+\infty$ (at $-\infty$ in reversed time), with the conventions of~\cite[Section~8.2]{SSS17} for the ideal vertices; under these an orbit that reaches an ideal vertex ends in a two-cycle.
+\end{definition}
+
+\begin{remark}\label{rem:Mbb}
+The set $M$ of~\cite[Section~8.2]{SSS17} consists of the points of type $(pp,p)$ of the net that lie on the backbone graph. Time reversal produces the set $M_{\rm bb}\subseteq M$ of meeting points of two backbone paths that differ at every time in $(t-\varepsilon,t)$ for some $\varepsilon>0$, where $t$ is the time of the meeting~\cite[Lemma~3.12]{SSS09}. We take the vertex set of $\varphi$ to be $S\cup M_{\rm bb}$ together with the two ideal vertices. Nothing is lost, whatever value, or none, $\varphi$ is given at the points of $M\setminus M_{\rm bb}$: the image of every forward split lies in $M_{\rm bb}$ or is the ideal vertex at $+\infty$, the ideal vertex at $-\infty$ is mapped to the one at $+\infty$, and $\varphi$ maps meeting points to splits~\cite[Section~8.2]{SSS17}. Hence every member $z_k=\varphi(z_{k+1})$ of an inverse chain lies in the vertex set, and a forward orbit started at a point of $M\setminus M_{\rm bb}$ enters the vertex set after one step.
+\end{remark}
+
+For a finite vertex $z$ with finite image let $D(z)$ be the closed region between $l_z$ and $r_z$ from $z$ to $\varphi(z)$, and $H(z)$ its time span. Other backbone paths may enter $D(z)$.
+
+\textbf{Intensity of finite lifetimes.} Let
+\[
+\Psi(s)=\frac{e^{-s}}{\sqrt{\pi s}}+2\Phi(\sqrt{2s}),\qquad D(h)=4\bigl(-\Psi'(h)\bigr)=\frac{2e^{-h}}{\sqrt\pi\,h^{3/2}},
+\]
+where $\Phi$ is the standard normal distribution function; differentiating, $\Psi'(h)=-e^{-h}/(2\sqrt\pi\,h^{3/2})$. By~\cite[Lemma~2.8 and Proposition~2.9]{SSS09}, for a deterministic time $U$ the forward splits at times $s<U$ whose outgoing extremal paths stay apart on $(s,U)$ have intensity $4\Psi(U-s)\,dx\,ds$, and the intensity for $U=\infty$ is $8$.
+
+\begin{lemma}\label{lem:intensity}
+The forward splits with lifetime in $[h_1,h_2]\subset(0,\infty)$ have intensity $\int_{h_1}^{h_2}D(h)\,dh$ per unit area. In particular those with $h\le H<\infty$ have intensity $\lambda(h)=4(\Psi(h)-2)\le(2/\sqrt\pi)e^{-h}h^{-3/2}$, and the same holds for meeting points.
+\end{lemma}
+
+\begin{proof}
+Partition a bounded rectangle into time strips $[a,b)$ of width less than $h$. For origins in one strip the event $H\ge h$ lies between the events ``apart on $(s,b+h)$'' and ``apart on $(s,a+h)$'', for which the intensity formula holds with the deterministic horizons $U=b+h$ and $U=a+h$. Subtracting the intensity $8$ of infinite lifetimes and letting the strip width tend to zero gives the intensity $4(\Psi(h)-2)$ of $\{h\le H<\infty\}$, by continuity of $\Psi$; in particular there is no atom at any $h$. Differentiating in $h$ gives the density $D$. Time reversal gives the statement for meeting points.
+\end{proof}
+
+\section{Nesting}\label{sec:nest}
+
+\begin{lemma}\label{lem:nest}
+Let $z$ be a finite vertex with finite image $w=\varphi(z)$, and suppose $\varphi(w)$ is finite. Then $D(z)\subseteq D(w)$, and $H(w)=H(z)$ only if $\varphi(w)=z$.
+\end{lemma}
+
+\begin{proof}
+Take $z$ a forward split; the other case follows by reversal. Followed from $w$ back to $z$, the two sides $l_z,r_z$ of $D(z)$ are segments of backbone paths in reversed time, and each extends to a reversed backbone path, since a backbone path into $z$ may be continued by $l_z$ or by $r_z$~\cite[Theorem~1.12(d)]{SSS09}. At every time strictly between those of $z$ and $w$ both sides lead to $w$, so both positions belong to the set reached from $w$ in the reversed backbone. The reversed extremal paths from $w$, which define $\varphi(w)$, therefore enclose both sides at every such time. Since $l_z<r_z$ strictly between the two times, the reversed extremal paths cannot reunite there. If they reunite at the time of $z$, their common position is $z$, because both sides start there; then $\varphi(w)=z$ and $D(w)=D(z)$. Otherwise $\varphi(w)$ lies strictly earlier and $D(z)\subseteq D(w)$ with $H(w)>H(z)$.
+\end{proof}
+
+\section{Forward orbits}\label{sec:forward}
+
+\begin{lemma}\label{lem:cover}
+Fix a deterministic point $q$ and $h>0$. Almost surely only finitely many regions $D(z)$ contain $q$ and have $h\le H(z)<\infty$.
+\end{lemma}
+
+\begin{proof}
+Translate $q$ to the origin and count forward splits. For $n=2^j\ge1$ place a left path at $(6n,-3n)$ and a right path at $(-6n,-3n)$. Up to time $0$ they are Brownian motions with drifts $-1$ and $+1$, and by the reflection principle both stay within distance $n$ of their drift lines except with probability at most $8e^{-n/6}$. On this event the left path stays in $[2n,7n]$ and the right path in $[-7n,-2n]$ during $[-3n,0]$.
+
+If $D(z)$ contains the origin and $H(z)\le 2n$, its origin has time in $[-2n,0]$, and on the barrier event its spatial coordinate lies in $[-7n,7n]$: if it started to the right of the left barrier, both sides of $D(z)$ would stay strictly to the right of it by the order of left paths and of net paths relative to a left path~\cite[Theorem~1.5 and Proposition~1.8]{SS08}, and could not enclose the origin at time $0$; the other side is symmetric. Hence the probability that some region of span in $[n,2n]$ covers the origin is at most $8e^{-n/6}+28n^2\lambda(n)$, by Lemma~\ref{lem:intensity}. This is summable over dyadic $n$, so by Borel--Cantelli no region of large span covers the origin and the barriers work at all large scales. The remaining origins of span at least $h$ lie in a bounded rectangle, where Lemma~\ref{lem:intensity} gives a finite expected number. Reversal gives the meeting points.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(a)]
+Let $z_0,z_1=\varphi(z_0),\dots$ be a forward orbit. If it reaches an ideal vertex it ends in a two-cycle by the conventions for ideal vertices. Otherwise suppose its vertices are distinct. The first region $D(z_0)$ has nonempty interior; choose a point $q$ with rational coordinates in it and a rational $h\in(0,H(z_0))$. By Lemma~\ref{lem:nest} every later region contains $D(z_0)$, hence contains $q$ and has span at least $h$. Lemma~\ref{lem:cover}, applied simultaneously to the countably many rational choices and both orientations, allows only finitely many such regions, a contradiction. So the orbit repeats. Around a cycle the spans are nondecreasing by Lemma~\ref{lem:nest}, hence constant, and the equality case of Lemma~\ref{lem:nest} gives period two; the period is not one, since forward splits and meeting points have different types.
+\end{proof}
+
+\section{The configuration next to a split}\label{sec:marked}
+
+\begin{lemma}\label{lem:slice}
+Let $s$ be a deterministic time and $S_s$ the set of backbone positions at time $s$. Conditionally on $S_s$, the restriction of $\Nb$ to $[s,\infty)$ and its restriction to $(-\infty,s]$ are independent. The former is the net run on $[s,\infty)$ from the points of $S_s$; the latter, read backwards, has the same transition from $S_s$ by time reversal. The same holds under the Palm law of a point $x\in S_s$.
+\end{lemma}
+
+\begin{proof}
+Every backbone path passes through $S_s$, and every net path started at a point of $S_s$ at time $s$ continues as a backbone path. So the backbone after $s$ is the set of net paths started at time $s$ from $S_s$, a function of $S_s$ and of the net on $[s,\infty)$; see the identity in the proof of~\cite[Lemma~9.2]{SS08}, which uses~\cite[Lemma~8.3]{SS08}. The set $S_s$ is measurable with respect to the net before $s$, and the net on $[s,\infty)$ is independent of the net before $s$. Hence, given $S_s$, the future backbone is independent of the net before $s$ and in particular of the past backbone. The description of the past follows from reversibility of the stationary backbone~\cite[Proposition~1.15(ii)]{SS08}. Campbell sampling of a point of $S_s$ reweights only by a function of $S_s$, so the factorisation persists under the Palm law.
+\end{proof}
+
+We next describe a split of lifetime $h$ together with its neighbours. Let $B,U,V$ be standard Brownian motions on $[0,1]$ and $e$ an independent normalised Brownian excursion, put $L=(B-e)/\sqrt2$, $R=(B+e)/\sqrt2$ and
+\[
+X_h=\sqrt h\max_{0\le u\le1}\bigl(U_u-L_u+\sqrt h\,u\bigr),\qquad Y_h=\sqrt h\max_{0\le u\le1}\bigl(R_u-V_u+\sqrt h\,u\bigr),
+\]
+the maxima including $u=0$. Then $X_h,Y_h\ge0$ and, since $\max(U-L)$ and $\max(R-V)$ have moments of all orders (a normalised excursion is a three-dimensional Bessel bridge), $\|X_h\|_p+\|Y_h\|_p\le C_p\sqrt h$ for $0<h\le1$.
+
+\begin{lemma}\label{lem:marked}
+Fix $0<a<b<\infty$ and integers $k,j\ge0$. For a forward split $z$ of lifetime $h$, let $K_-$ and $K_+$ be the numbers of other backbone positions at the time of $z$, to its left and right, from which a backbone path reaches $\varphi(z)$. Then the intensity of forward splits with lifetime in $[a,b]$ and $K_-\ge k$, $K_+\ge j$ is
+\[
+\int_a^bD(h)\,\Pb\bigl(\Gamma_k\le X_h,\ \Gamma'_j\le Y_h\bigr)\,dh,
+\]
+where $\Gamma_k$ and $\Gamma'_j$ are the $k$-th and $j$-th points of independent Poisson processes of rate $2$ on $(0,\infty)$, independent of $(X_h,Y_h)$, and $\Gamma_0=\Gamma'_0=0$. In particular, given the lifetime $h$, $(K_-,K_+)$ is a mixture of independent Poisson variables with means $2X_h$ and $2Y_h$.
+\end{lemma}
+
+\begin{proof}
+\emph{Pathwise description.} Let $y$ be the $k$-th backbone position to the left of $z$ at its time, $t$. A backbone path from $y$ reaches $w=\varphi(z)$ if and only if the right-most path $r_y$ from $y$ meets the left side $l_z$ of $D(z)$ during $[t,t+h]$. If it does, follow $r_y$ to the meeting and then $l_z$, a hop at an intersection that stays in the net. If it does not, every net path from $y$ lies below $r_y$~\cite[Proposition~1.8]{SS08}, hence strictly to the left of $l_z$, and cannot reach $w$. Right-most paths from closer positions lie above $r_y$, so they meet $l_z$ no later. Thus $K_-\ge k$ is the event that $r_y$ meets $l_z$ by time $t+h$, and symmetrically on the right with left-most paths. Below $y$ is the current position of the family of the $k$-th tracked slice point $y_k$, and $r_y$ is the right-most path from $y_k$ continued past time $t$; on the event below the two coincide after $t$.
+
+\emph{Sampling at a deterministic slice.} Fix $\delta\in(0,a)$ and cut time into strips $[s,s+\delta)$. At the start $s$ of a strip consider each $x\in S_s$ together with the $k+1$ nearest points of $S_s$ on its left and the $j+1$ on its right, and the left-most and right-most paths from all of them. Let $\mathcal F_r$, $r\ge s$, be the $\sigma$-field generated by the net before $s$ and by this finite left--right system up to time $r$. Call the system \emph{admissible at time $r$} if up to $r$ no two adjacent families (the paths from one point) have touched, the pair $(l_x,r_x)$ is together at $r$, and the families of the $k$ nearest left and $j$ nearest right tracked points are each at a single position at $r$ (the outermost tracked family need not be). Admissibility is a predictable test. Count the excursions of $r_x-l_x$ that start at a time $t\in[s,s+\delta)$ at which the system is admissible, with duration in $[a,b]$. On admissibility the $k$ and $j$ positions next to the starting point $z$ at time $t$ are the current positions of the tracked families, each at one point, and the extra outermost family on each side bounds all more distant families by the order of same-handed paths. So such an excursion is counted exactly once, at its root $x$.
+
+\emph{Compensator.} By the left--right equation, the gap $(r_x-l_x)/\sqrt2$ has unit variance rate off zero, drift $\sqrt2$, and is pushed at zero; on the clock that deletes the time spent at zero it is reflected Brownian motion with drift $\sqrt2$, and its boundary regulator equals $\sqrt2$ times the deleted time~\cite[Section~2.1]{SS08}. The excursion measure per unit regulator is the limit of the first-hit density from distance $\varepsilon$, divided by $\varepsilon$, which for drift $\mu=\sqrt2$ gives $e^{-h}/(\sqrt{2\pi}h^{3/2})$; per unit time at zero the rate of excursion starts with duration $h$ is therefore $d(h)=e^{-h}/(\sqrt\pi h^{3/2})=D(h)/2$. Conditionally on its duration the excursion of the gap is a normalised Brownian excursion scaled by $\sqrt h$ (the drift tilt is constant given the duration), and the centre $(l_x+r_x)/2$ moves with variance rate $1/2$, independently of the gap. So the two sides at age $hu$, relative to $z$, are $\sqrt hL_u$ and $\sqrt hR_u$. Up to its first contact with a side, the tested path $r_y$ is a Brownian motion with drift $+1$, and the tested path from the $j$-th right neighbour a Brownian motion with drift $-1$, independent of the excursion and of each other, by the left--right equation and consistency; a path that has made contact is dropped. The finite left--right system is a strong Markov process~\cite[Proposition~2.1 and Section~2.2]{SS08}, also for the filtration that contains the net before $s$, since it starts from $\mathcal F_s$-measurable points and the net after $s$ is independent of the net before $s$ (Lemma~\ref{lem:slice}); and by consistency the future of the selected subsystem given $\mathcal F_t$ depends only on its current positions; so the exit-system (marked excursion) formula~\cite{Mai75} applies. The compensation formula for the excursion point process of $r_x-l_x$ with these marks, and with the bounded predictable factor given by admissibility, shows that the expected count in the strip equals
+\[
+\E\int_s^{s+\delta}\mathbf 1\{\text{admissible at }t\}\,\Big[\int_a^b d(h)\,\Pb\bigl(\rho_k(t)\le X_h,\ \rho'_j(t)\le Y_h\bigr)\,dh\Big]\,dA_t,
+\]
+where $A$ is the time spent by $r_x-l_x$ at zero, $\rho_k(t)$ and $\rho'_j(t)$ are the current distances from $l_x(t)=r_x(t)$ to the $k$-th left and $j$-th right tracked families, and the probability is over $(X_h,Y_h)$ only.
+
+\emph{Thin strips.} Integrate over $x\in S_s$ by the Campbell formula; under the Palm law the spacings at time $s$ are independent $\mathrm{Exp}(2)$ variables. As $t-s\le\delta\to0$: positive spacings stay positive and converge, so adjacent families have not touched with probability tending to one; the pair $(l_x,r_x)$, started together, is together at time $t$ with probability $1-O(\sqrt{t-s})$, by the formula for the atom at zero of the sticky gap~\cite[formula~(2)]{Kou}, and for the same reason each tracked family is at a single point at time $t$ with probability $1-O(\sqrt{t-s})$; and $dA_t/dt\to1$ in mean for the same reason. The contact kernel is continuous in the spacings except on a null set, since the spacings have densities and $X_h,Y_h$ are free maxima. Dominated convergence on the fixed band $[a,b]$ therefore gives, per unit area,
+\[
+2\int_a^bd(h)\,\Pb\bigl(\Gamma_k\le X_h,\ \Gamma'_j\le Y_h\bigr)\,dh=\int_a^bD(h)\,\Pb\bigl(\Gamma_k\le X_h,\ \Gamma'_j\le Y_h\bigr)\,dh
+\]
+for the counted excursions, where the factor $2$ is the slice intensity.
+
+\emph{Nothing is missed.} With $k=j=0$ the same computation gives $\int_a^bD(h)\,dh$, which is the full intensity of forward splits with lifetime in $[a,b]$ by Lemma~\ref{lem:intensity}. The counted excursions are a subset of all such splits, without multiplicity, so the uncounted ones have intensity tending to zero with $\delta$, and the same is true of the uncounted splits with any marks. This proves the formula.
+\end{proof}
+
+\begin{corollary}\label{cor:K2}
+Let $K=K_-+K_+$. Then $\varphi(\varphi(z))=z$ if and only if $K=0$, and the forward splits with $K\ge2$ form an almost surely locally finite set; the same holds for meeting points.
+\end{corollary}
+
+\begin{proof}
+If $K=0$ the only backbone position at the time of $z$ from which $w$ is reached is $z$, and the reversed extremal paths from $w$ cannot meet strictly between the two times because the sides of $D(z)$ separate them; so they meet at $z$. If $K\ge1$ the reversed extremal paths from $w$ are distinct at the time of $z$, and $\varphi(w)\ne z$. Given $h$, $\Pb(K\ge2)\le\E\bigl[(2X_h+2Y_h)^2\bigr]/2=O(h)$ for $h\le1$ by the second factorial moment of a Poisson variable, so the intensity of splits with $K\ge2$ and lifetime at most $1$ is $O(\int_0^1h^{-1/2}dh)<\infty$; lifetimes above $1$ have finite intensity. Finite expected counts in bounded boxes give local finiteness, and reversal gives meeting points.
+\end{proof}
+
+\section{A sufficient condition for return across a slice}\label{sec:criterion}
+
+Fix a deterministic time $s$. Let $y<x$ be neighbouring points of $S_s$, let $y'$ be the next point of $S_s$ to the left of $y$ and $x'$ the next to the right of $x$. Suppose that at a time $t>s$ the pair $(l_x,r_x)$ is together and begins an excursion from a forward split $z$ that ends at $w=\varphi(z)$ at time $t+h$.
+
+\begin{proposition}\label{prop:criterion}
+Suppose that
+\begin{enumerate}
+\item from $s$ to $t$ the families of $x$ and $y$ stay disjoint, each is at a single position at time $t$, and the families of $y'$ and $x'$ stay disjoint from them up to $t$;
+\item the left-most path $l_y$ meets $l_z$ during $[t,t+h]$, the right-most path $r_{y'}$ does not meet $l_z$ during $[t,t+h]$, and the left-most path $l_{x'}$ does not meet $r_z$ during $[t,t+h]$;
+\item in the reversed backbone started at time $s$, the reversed left-most path from $y$ and the reversed right-most path from $x$ meet after a finite time, at a point $u$, and up to and including that time the reversed right-most path from $y'$ and the reversed left-most path from $x'$ stay outside them.
+\end{enumerate}
+Then $\varphi(w)=u$ and $\varphi(u)=w$, while $\varphi(w)\ne z$.
+\end{proposition}
+
+\begin{proof}
+After $l_y$ meets $l_z$ the two left paths coalesce, and $r_y\le r_x$ by the order of right paths, so every descendant of $y$ at time $t+h$ is at $w$; so is every descendant of $x$. No other point of $S_s$ reaches $w$: a path from $y'$ that reaches $w$ would lie below $r_{y'}$ and on $l_z$ from some time on, which forces $r_{y'}$ to meet $l_z$; points further left are dominated by $r_{y'}$; the right side is symmetric. Hence the ancestors of $w$ at time $s$ are exactly $y$ and $x$. Going back from $w$, the reversed extremal paths are separated by the two sides of $D(z)$ on $(t,t+h)$, by the disjoint families of $y$ and $x$ on $[s,t]$, and before $s$ they follow the reversed left-most path from $y$ and the reversed right-most path from $x$, by concatenation of backbone segments and extremality, until these meet at $u$. So $\varphi(w)=u$, which is not $z$. By the exterior part of condition~3, the descendants of $u$ at time $s$ are exactly $y$ and $x$: a reversed right-most path from $y'$ that stays strictly to the left of the reversed left-most path from $y$ up to the time of $u$ keeps $u$ out of the ancestors of $y'$, and similarly on the right. Hence every descendant of $u$ at time $t+h$ is at $w$, while the paths just described keep at least two descendants distinct at every intermediate time. So $\varphi(u)=w$.
+\end{proof}
+
+It matters which extreme of $y$ makes contact: contact of $r_y$ with $l_z$ only shows that $y$ can reach $w$, while contact of $l_y$ forces all descendants of $y$ to $w$.
+
+\section{Double failures}\label{sec:double}
+
+\begin{theorem}\label{thm:double}
+In either orientation, the vertices $z$ with finite image $w=\varphi(z)$, $u=\varphi(w)\ne z$ and $\varphi(u)\ne w$ (where $u$ may be ideal) have intensity at most $Ch^{-3/4}\,dh$ per unit area at lifetime $h\le1$. In particular they form an almost surely locally finite set.
+\end{theorem}
+
+\begin{proof}
+Take forward splits and a band $I=[a,b]\subset(0,1]$, and use the strips, roots and admissibility of Lemma~\ref{lem:marked}, now tracking two neighbours on each side of the root $x$. In the limiting kernels, the nearest left point $y$ is at distance $d$ with density $2e^{-2d}$. Define the events at root level, without the admissibility conditions: $A$, that $r_y$ meets $l_z$ by the end of the excursion; $A_0$, that $l_y$ does; $A_2$, that the right-most path from the second left neighbour meets $l_z$; $B$, that the left-most path from the nearest right neighbour meets $r_z$. By consistency of finite left--right systems the law of the paths entering one of these events does not depend on the other tracked families, and by path order $A_0\subseteq A$.
+
+Under admissibility, a nonreciprocal split has $K\ge1$ (Corollary~\ref{cor:K2}), hence $A$ or its mirror image $A'$. If $A$ holds and Proposition~\ref{prop:criterion} does not apply on the left, then one of $A\setminus A_0$, $A_2$, $A\cap B$, or $A\cap\{\text{condition 3 fails}\}$ holds; similarly on the right. A successful application of the proposition gives $\varphi(u)=w$. The successes on the two sides are disjoint, since each forbids contact on the other side. Comparing counts in each strip and passing to the limit as in Lemma~\ref{lem:marked}, the intensity of double failures in $I$ is at most the intensity of nonreciprocal splits minus the intensities of $A$ and $A'$ plus the four error intensities on each side; and $\Pb(A)+\Pb(A')\ge\Pb(A\cup A')$, which is the nonreciprocal intensity by Lemma~\ref{lem:marked}. Hence the double failures are bounded by the sum of the error intensities. The limits are justified as before: the failed-condition-3 indicator is measurable at the strip start with respect to the past and the slice, so it enters the compensation formula as a bounded predictable factor; the forward single-contact kernel depends only on the current left spacing, which tends to $d$.
+
+It remains to bound the four terms at lifetime $h$; write $X=X_h$, $Y=Y_h$.
+\begin{itemize}
+\item $A\setminus A_0$: the threshold for $l_y$ is the same maximum with the exterior drift $+1$ replaced by $-1$, which lowers it by at most $2h$. Since $A_0\subseteq A$, $\Pb(A\setminus A_0)$ is the difference of the two marginal probabilities, at most $2\cdot2h=4h$ because the spacing density is at most $2$.
+\item $A_2$: the second left spacing is a sum of two $\mathrm{Exp}(2)$ variables, whose distribution function is at most $2v^2$, so $\Pb(A_2)\le2\E X^2=O(h)$.
+\item $A\cap B$: the two first spacings are independent exponentials and the two exterior motions can be stopped separately, so $\Pb(A\cap B)\le4\E[XY]=O(h)$ by the Cauchy--Schwarz inequality.
+\item $A\cap\{\text{condition 3 fails}\}$: by Lemma~\ref{lem:slice}, condition~3 depends on the past and the slice, and $A$ (defined at root level) on the slice and the future; given the slice they are independent, and $\Pb(A\mid S_s)$ depends only on $d$. Let $G(d)$ be the probability that condition~3 fails given $d$, averaged over the two outer spacings, which are independent $\mathrm{Exp}(2)$ variables. Then
+\[
+\Pb(A,\ \text{condition 3 fails})=\E\int_0^X2e^{-2d}G(d)\,dd.
+\]
+For $d\le1$ we claim $G(d)\le C\sqrt d$. While apart, the reversed left-most path from $y$ and the reversed right-most path from $x$ have gap $d+\sqrt2B_v+2v$ for a standard Brownian motion $B$. For $T\le1$ the probability that they have not met by time $T$ is at most the probability that $\min_{v\le T}\sqrt2B_v>-(d+2T)$, which is at most $C(d+2T)/\sqrt T$; this includes the event that they never meet, in which case $u$ is ideal. Each exterior pair moves, up to contact, as two independent Brownian motions with inward drifts, and the probability of contact by $T$, averaged over its exponential spacing, is at most $2\E\max_{v\le T}(\sqrt2B_v+2v)\le C(\sqrt T+T)$. If the central pair meets by $T$ and neither exterior contact occurs by then, condition~3 holds. Taking $T=d$ gives the claim, and $G\le1$ for $d>1$. Hence the term is at most $C\E X^{3/2}=O(h^{3/4})$.
+\end{itemize}
+Multiplying by $D(h)=O(h^{-3/2})$ gives the density $Ch^{-3/4}$ on every band in $(0,1]$. Lifetimes above $1$ have finite intensity, so the expected number of the specified vertices in a bounded box is finite. Reversal gives meeting points.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(b)]
+Suppose $\varphi(z_i)=z_{i-1}$ for an infinite sequence of distinct vertices. After removing at most the ideal vertices and one more vertex, consecutive vertices are finite. For each $i\ge3$ in the remaining sequence, $z_i$ has $w=z_{i-1}$, $u=z_{i-2}\ne z_i$ and $\varphi(u)=z_{i-3}\ne w$, so it belongs to the set of Theorem~\ref{thm:double}, in the appropriate orientation. By Lemma~\ref{lem:nest}, $D(z_{i})\subseteq D(z_{i-1})$, so all $z_i$ lie in the compact region $D(z_{i_0})$ of the first finite edge. A compact set meets the locally finite sets of Theorem~\ref{thm:double} (taken over a countable exhaustion by deterministic boxes, in both orientations) in finitely many points, which contradicts distinctness.
+\end{proof}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+No data or code are needed for the proofs.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. The theorems and their proofs were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text. No proof assistant was used. The conjecture is due to Schertzer, Sun and Swart~\cite{SSS17}; the facts about the Brownian net and its backbone used here are due to Sun and Swart~\cite{SS08} and to Schertzer, Sun and Swart~\cite{SSS09}, and the sticky-gap formula to Kou~\cite{Kou}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{Kou}
+R.~Kou,
+\emph{Special times for the point set process of the Brownian net},
+preprint, 2025. \url{https://arxiv.org/abs/2512.10761}
+
+\bibitem{Mai75}
+B.~Maisonneuve,
+\emph{Exit systems},
+Ann. Probab. \textbf{3} (1975), 399--411. \url{https://doi.org/10.1214/aop/1176996348}
+
+\bibitem{SS08}
+R.~Sun and J.~M.~Swart,
+\emph{The Brownian net},
+Ann. Probab. \textbf{36} (2008), 1153--1208. \url{https://doi.org/10.1214/07-AOP357}
+
+\bibitem{SSS09}
+E.~Schertzer, R.~Sun and J.~M.~Swart,
+\emph{Special points of the Brownian net},
+Electron. J. Probab. \textbf{14} (2009), 805--864. \url{https://doi.org/10.1214/EJP.v14-641}
+
+\bibitem{SSS17}
+E.~Schertzer, R.~Sun and J.~M.~Swart,
+\emph{The Brownian web, the Brownian net, and their universality},
+in: Advances in Disordered Systems, Random Processes and Some Applications, Cambridge University Press, 2017, 270--368. \url{https://doi.org/10.1017/9781316403877.007}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
